@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guau&Miau · Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body{background:#f8fafc}
+    .card{border-radius:1rem}
+  </style>
+</head>
+<body>
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <img alt="logo" src="https://cdn-icons-png.flaticon.com/512/616/616408.png" width="36" height="36" />
+              <h1 class="h5 m-0">Iniciar sesión · Guau&Miau</h1>
+            </div>
+
+            
+            <form id="formLogin" onsubmit="return ValidarLogin()">
+              <div class="mb-3">
+                <label class="form-label" for="loginCorreo">Correo @duoc.cl</label>
+                <input class="form-control" id="loginCorreo" type="email" placeholder="usuario@duoc.cl" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="loginPass">Contraseña</label>
+                <input class="form-control" id="loginPass" type="password" required />
+              </div>
+              <button class="btn btn-primary" type="submit">Ingresar</button>
+              <div id="loginMsg" class="form-text mt-2"></div>
+            </form>
+
+            <div class="mt-3">
+              <a href="registro.html">¿No tienes cuenta? Regístrate aquí</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
