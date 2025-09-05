@@ -6,9 +6,9 @@
   <title>Guau&Miau · Registro</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <style>
-    body{background:#f8fafc}
-    .is-hidden{display:none!important}
-    .card{border-radius:1rem}
+    body { background: #f8fafc }
+    .is-hidden { display: none !important }
+    .card { border-radius: 1rem }
   </style>
 </head>
 <body>
@@ -22,27 +22,24 @@
               <h1 class="h4 m-0">Registro de clientes · <span class="text-primary">Guau&Miau</span></h1>
             </div>
 
-            
-            <form id="formRegistro" onsubmit="return ValidarRegistro()">
+            <form id="formRegistro" onsubmit="return ValidarRegistro(event)">
 
-              
               <div class="mb-3">
                 <label for="nombre" class="form-label">Nombre completo</label>
-                <input type="text" class="form-control" id="nombre" maxlength="50" required />
+                <input type="text" class="form-control" id="nombre" name="nombre" maxlength="50" required />
                 <div class="invalid-feedback" id="err-nombre"></div>
               </div>
 
-              
               <div class="mb-3">
                 <label for="correo" class="form-label">Correo electrónico</label>
-                <input type="email" class="form-control" id="correo" placeholder="usuario@duoc.cl" required />
+                <input type="email" class="form-control" id="correo" name="correo" placeholder="usuario@duoc.cl" required />
                 <div class="invalid-feedback" id="err-correo"></div>
               </div>
               
               <div class="row g-3">
                 <div class="col-md-6">
                   <label for="password" class="form-label">Contraseña</label>
-                  <input type="password" class="form-control" id="password" required />
+                  <input type="password" class="form-control" id="password" name="password" required />
                   <div class="invalid-feedback" id="err-password"></div>
                 </div>
                 <div class="col-md-6">
@@ -52,45 +49,39 @@
                 </div>
               </div>
 
-              
               <hr class="my-4" />
               <div class="d-flex align-items-center justify-content-between mb-2">
                 <h2 class="h5 m-0">Mascotas</h2>
-                <!-- Llama a AgregarMascota() -->
                 <button type="button" id="btnAddPet" class="btn btn-outline-primary btn-sm" onclick="AgregarMascota()">+ Añadir mascota</button>
               </div>
               <div id="petsContainer"></div>
               <div class="invalid-feedback d-block is-hidden" id="err-pets">Debes agregar al menos una mascota válida.</div>
+              <div class="mt-2" id="err-pets-general"></div>
 
-              
               <div class="d-flex gap-2 mt-4">
                 <button type="submit" class="btn btn-primary">Crear cuenta</button>
                 <button type="reset" class="btn btn-outline-secondary">Limpiar</button>
                 <a href="login.html" class="btn btn-link">¿Ya tienes cuenta? Inicia sesión</a>
               </div>
 
-              
               <div id="alertaOk" class="alert alert-success mt-3 is-hidden" role="alert">
                 Registro exitoso. ¡Bienvenido a Guau&Miau! Ahora puedes iniciar sesión.
               </div>
               <div id="alertaError" class="alert alert-danger mt-3 is-hidden" role="alert"></div>
 
             </form>
-           
-
           </div>
         </div>
       </div>
     </div>
   </main>
 
- 
   <template id="petTemplate">
     <div class="pet-row border rounded p-3 bg-light">
       <div class="row g-3 align-items-end">
         <div class="col-md-5">
           <label class="form-label">Tipo de mascota</label>
-          <select class="form-select pet-tipo" required>
+          <select class="form-select pet-tipo" name="pet_type[]" required>
             <option value="" selected disabled>Selecciona…</option>
             <option value="Perro">Perro</option>
             <option value="Gato">Gato</option>
@@ -101,7 +92,7 @@
         </div>
         <div class="col-md-5">
           <label class="form-label">Nombre de la mascota</label>
-          <input class="form-control pet-nombre" type="text" maxlength="50" required placeholder="Ej: Firulais" />
+          <input class="form-control pet-nombre" type="text" name="pet_name[]" maxlength="50" required placeholder="Ej: Firulais" />
           <div class="form-text">Obligatorio. Máximo 50 caracteres.</div>
           <div class="invalid-feedback">Ingresa un nombre válido (máx. 50).</div>
         </div>
